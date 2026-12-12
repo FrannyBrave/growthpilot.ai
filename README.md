@@ -24,6 +24,10 @@ The demo is a Render free web service. After about 15 minutes idle it sleeps, an
 
 CI status is [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on `main`. That workflow is the test run: pytest, the frontend build, and the offline evidence checks.
 
+[![Hosted GrowthPilot demo: command center revenue, pipeline, and funnel, then the experimentation lab, then product-intelligence themes and the revenue-linked RICE roadmap.](docs/demo/growthpilot-demo.gif)](https://growthpilot-ai-demo.onrender.com)
+
+*16.8-second read-only walkthrough of the [live demo](https://growthpilot-ai-demo.onrender.com): command center, experimentation lab, and product intelligence. Synthetic Meridian data, replay mode. Captured 2026-12-12.*
+
 ![Commercial command center: revenue, pipeline, funnel, and vertical performance on synthetic Meridian data.](docs/screenshots/01_command_center.png)
 
 *Command center on the hosted demo (synthetic data, replay mode). Captured 2026-11-29 from deployment `49b4839`.*
