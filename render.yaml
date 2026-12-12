@@ -3,7 +3,7 @@ services:
     name: growthpilot-ai-demo
     runtime: docker
     plan: free
-    branch: feat/growthpilot-ai
+    branch: main
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     autoDeploy: false

@@ -894,6 +894,33 @@ def approve_release(
 
 
 # ---------------------------------------------------------------------------
+# Public-demo docs lock (does not depend on a frontend build)
+# ---------------------------------------------------------------------------
+
+def _locked_docs_response() -> Response:
+    """Keep interactive API docs off while the public demo is locked.
+
+    A built SPA already answers these paths with the app page. Without that
+    build, FastAPI's default 404 is JSON, so the lock would depend on the
+    frontend having been compiled. Serve the app page when it exists, and a
+    non-JSON 404 otherwise. The OpenAPI schema stays unpublished either way.
+    """
+    index = FRONTEND_DIST / "index.html"
+    if index.is_file():
+        return FileResponse(index)
+    return Response(
+        status_code=404,
+        content="API documentation is disabled in the public demo.\n",
+        media_type="text/plain",
+    )
+
+
+if _PUBLIC_LOCK_AT_STARTUP:
+    for docs_path in ("/openapi.json", "/docs", "/redoc"):
+        app.add_api_route(docs_path, _locked_docs_response, methods=["GET"], include_in_schema=False)
+
+
+# ---------------------------------------------------------------------------
 # Static Frontend Serving (Single-Container Production Mode)
 # ---------------------------------------------------------------------------
 

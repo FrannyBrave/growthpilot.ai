@@ -205,3 +205,11 @@ docker run --rm -p 8000:8000 -e COOKIE_SECURE=false growthpilot-ai-demo
 - **BigQuery Billing Status:** Google Cloud billing is **disabled**. After the Stage 6 revalidation, the Product Owner ran `gcloud billing projects describe growthpilot-ai-demo` after the Stage 6 revalidation, and the Google Cloud CLI reported `billingEnabled: false` with an empty `billingAccountName`. (The automated review agent could not read billing state itself — the Cloud Billing API is not enabled, so its request returned HTTP 403 — and had relied on Sandbox characteristics until this confirmation.)
 - **Media Forecasts:** Scenario projections reflect synthetic historical segment benchmarks and are explicitly **not guaranteed advertising outcomes**.
 - **Public Demo Constraints:** Replay mode serves recorded historical Claude traces (`ACC-001`, `ACC-002`, `ACC-043`, `REL-2026-11`; the recorded feedback-triage trace is not served) where `input_sha256` matches, and deterministic grounded synthesis elsewhere; Render Free hosting spins down after ~15 minutes of inactivity (~60s cold start) and clears ephemeral in-memory visitor sessions on restart; BigQuery Sandbox verification tables expire after 60 days; enterprise SSO/RBAC and live CRM/ad-server integrations are out of MVP scope.
+
+## License
+
+Copyright (c) 2026 Francesca (GitHub: FrannyBrave). All rights reserved.
+
+GrowthPilot AI is public for viewing and evaluation only. There is no permission to copy, modify, distribute, sublicense, or use it commercially without a written license. Commercial, white-label, and agency licensing is available on request. Contact via the [GitHub profile](https://github.com/FrannyBrave).
+
+The full notice is in [LICENSE](LICENSE).
